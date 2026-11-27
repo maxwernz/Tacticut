@@ -45,8 +45,8 @@ export type PlayerHandle = {
   toggle(): void;
   pause(): void;
   step(delta: number): void;
-  /** Keyboard navigation uses the selected playback speed; frame buttons stay precise. */
-  scrub(direction: number, jump?: boolean): void;
+  /** Arrow-key frame scrubbing uses the selected playback speed; frame buttons stay precise. */
+  scrub(direction: number): void;
   jump(delta: number): void;
   changeSpeed(direction: number): void;
 };
@@ -186,13 +186,8 @@ export const Player = forwardRef<PlayerHandle, Props>(function Player(p, ref) {
     toggle,
     pause: () => video.current?.pause(),
     step,
-    scrub: (direction, jump = false) =>
-      move(
-        direction *
-          rate *
-          (jump ? (p.jumpSeconds || 5) * 1000 : 1000 / (media?.fps || 25)),
-        true,
-      ),
+    scrub: (direction) =>
+      move((direction * rate * 1000) / (media?.fps || 25), true),
     jump: (delta) => move(delta),
   }));
   useEffect(() => {

@@ -85,10 +85,10 @@ test("speed-aware arrows and the unified tagging panel persist one scene with mu
     await expect
       .poll(() => main.evaluate((v: HTMLVideoElement) => v.currentTime))
       .toBeCloseTo(10, 2);
-    await page.keyboard.press("Shift+ArrowRight");
+    await page.keyboard.press("ControlOrMeta+ArrowRight");
     await expect
       .poll(() => main.evaluate((v: HTMLVideoElement) => v.currentTime))
-      .toBeCloseTo(50, 1);
+      .toBeCloseTo(15, 1);
     await seek(60);
     await page.keyboard.press("t");
     const panel = page.getByRole("dialog", { name: "Tag play", exact: true });

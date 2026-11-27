@@ -856,6 +856,18 @@ export function App() {
           travel(e.shiftKey || e.key.toLowerCase() === "y" ? "redo" : "undo");
         return;
       }
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        !e.altKey &&
+        !e.shiftKey &&
+        (e.key === "ArrowLeft" || e.key === "ArrowRight")
+      ) {
+        e.preventDefault();
+        player.current?.jump(
+          (e.key === "ArrowLeft" ? -1 : 1) * jumpSeconds * 1000,
+        );
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!e.shiftKey && /^[1-9]$/.test(e.key)) {
         e.preventDefault();
@@ -871,10 +883,12 @@ export function App() {
         e.preventDefault();
         player.current?.toggle();
       }
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      if (
+        !e.shiftKey &&
+        (e.key === "ArrowLeft" || e.key === "ArrowRight")
+      ) {
         e.preventDefault();
-        const d = e.key === "ArrowLeft" ? -1 : 1;
-        player.current?.scrub(d, e.shiftKey);
+        player.current?.scrub(e.key === "ArrowLeft" ? -1 : 1);
       }
       if (e.key === "ArrowUp" || e.key === "ArrowDown") {
         e.preventDefault();
@@ -2121,7 +2135,7 @@ export function App() {
               </label>
               <p className="muted">
                 {t(
-                  "Used by the back/forward buttons and Shift + arrow keys. Remembered on this device.",
+                  "Used by the back/forward buttons and Cmd/Ctrl + arrow keys. Remembered on this device.",
                 )}
               </p>
             </details>

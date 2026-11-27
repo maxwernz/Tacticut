@@ -83,7 +83,7 @@ function speed(value: string) {
   fireEvent.click(screen.getByRole("combobox", { name: "Playback speed" }));
   fireEvent.click(screen.getByRole("option", { name: `${value}×` }));
 }
-it("scales keyboard scrubbing in both directions while frame controls stay precise", async () => {
+it("scales keyboard scrubbing in both directions while frame controls and jumps stay precise", async () => {
   const { player, video } = await boot();
   video.currentTime = 5;
   act(() => player.current!.scrub(1));
@@ -100,11 +100,13 @@ it("scales keyboard scrubbing in both directions while frame controls stay preci
   expect(video.currentTime).toBeCloseTo(5.1);
   fireEvent.click(screen.getByTitle("Previous frame"));
   expect(video.currentTime).toBeCloseTo(5.06);
-  act(() => player.current!.scrub(1, true));
-  expect(video.currentTime).toBeCloseTo(29.06);
-  act(() => player.current!.scrub(-1, true));
-  expect(video.currentTime).toBeCloseTo(5.06);
   expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  vi.mocked(HTMLMediaElement.prototype.pause).mockClear();
+  act(() => player.current!.jump(3000));
+  expect(video.currentTime).toBeCloseTo(8.06);
+  act(() => player.current!.jump(-3000));
+  expect(video.currentTime).toBeCloseTo(5.06);
+  expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled();
 });
 it("accumulates repeated key seeks before decoding catches up, respects new absolute seeks and clamps at either boundary", async () => {
   const { player, video } = await boot();

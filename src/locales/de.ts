@@ -67,8 +67,8 @@ export const de: Record<string, string> = {
   "Arrange existing Clips into a team review.":
     "Ordne vorhandene Clips für eine Mannschaftsbesprechung an.",
   Arrow: "Pfeil",
-  "Arrow scrubbing follows playback speed. Shift + arrow multiplies this interval by speed; the jump buttons use the interval directly.":
-    "Pfeiltasten berücksichtigen das Wiedergabetempo. Umschalt + Pfeil multipliziert diese Sprungweite mit dem Tempo; die Sprungtasten verwenden sie direkt.",
+  "Arrow scrubbing follows playback speed. Cmd/Ctrl + arrow and the jump buttons use this interval directly and keep playing.":
+    "Pfeiltasten berücksichtigen das Wiedergabetempo. Cmd/Strg + Pfeil und die Sprungtasten verwenden diese Sprungweite direkt und spielen weiter.",
   "Attacking player": "Angreifender Spieler",
   "Attacking players": "Angreifende Spieler",
   "Attacking strength": "Angriffsstärke",
@@ -732,8 +732,8 @@ export const de: Record<string, string> = {
   "Source unavailable": "Quelle nicht verfügbar",
   "Source video": "Quellvideo",
   "Source videos appear here.": "Quellvideos erscheinen hier.",
-  "Space plays or pauses. Left and Right scrub at the selected speed; Shift + arrow makes larger jumps at that speed. The frame buttons always move exactly one frame. Up and Down change playback speed from quarter speed through 8×.":
-    "Die Leertaste startet oder pausiert. Links und Rechts bewegen die Zeitleiste mit dem gewählten Tempo; Umschalt + Pfeiltaste macht größere Sprünge mit diesem Tempo. Die Einzelbildtasten bewegen immer genau ein Bild. Hoch und Runter ändern das Tempo von ¼× bis 8×.",
+  "Space plays or pauses. Left and Right scrub at the selected speed; Cmd/Ctrl + arrow jumps by the set interval without pausing. The frame buttons always move exactly one frame. Up and Down change playback speed from quarter speed through 8×.":
+    "Die Leertaste startet oder pausiert. Links und Rechts bewegen die Zeitleiste mit dem gewählten Tempo; Cmd/Strg + Pfeiltaste springt um die eingestellte Weite, ohne anzuhalten. Die Einzelbildtasten bewegen immer genau ein Bild. Hoch und Runter ändern das Tempo von ¼× bis 8×.",
   Start: "Anfang",
   "Start a project": "Projekt beginnen",
   "Start ms": "Anfang in ms",
@@ -853,8 +853,8 @@ export const de: Record<string, string> = {
   "Use template": "Vorlage verwenden",
   "Use typed name": "Eingegebenen Namen verwenden",
   "Use {color}": "{color} verwenden",
-  "Used by the back/forward buttons and Shift + arrow keys. Remembered on this device.":
-    "Gilt für die Sprungtasten und Umschalt + Pfeil. Wird auf diesem Gerät gespeichert.",
+  "Used by the back/forward buttons and Cmd/Ctrl + arrow keys. Remembered on this device.":
+    "Gilt für die Sprungtasten und Cmd/Strg + Pfeil. Wird auf diesem Gerät gespeichert.",
   "Video files stay separate. Keep them with your project when moving it; use Videos → Relink if a file moves.":
     "Videodateien bleiben separat. Nimm sie beim Verschieben des Projekts mit. Falls eine Datei umgezogen ist, nutze Videos → Neu verknüpfen.",
   "Video timeline": "Videozeitleiste",

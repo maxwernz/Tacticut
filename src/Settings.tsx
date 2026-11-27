@@ -193,7 +193,7 @@ export function Settings({
               <strong>{t("Jump interval (seconds)")}</strong>
               <p>
                 {t(
-                  "Arrow scrubbing follows playback speed. Shift + arrow multiplies this interval by speed; the jump buttons use the interval directly.",
+                  "Arrow scrubbing follows playback speed. Cmd/Ctrl + arrow and the jump buttons use this interval directly and keep playing.",
                 )}
               </p>
             </div>

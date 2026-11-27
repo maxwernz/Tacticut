@@ -97,7 +97,7 @@ Installing needs internet access. After that, the app processes all media locall
 | --------------------------- | ------------------------------------------------------ |
 | `Space`                     | Play / pause (also pauses/resumes playlist sequences)  |
 | `←` / `→`                   | Scrub by the selected playback speed                                         |
-| `Shift` + `←` / `→`         | Jump the configured interval × playback speed                                      |
+| `Cmd/Ctrl` + `←` / `→`      | Jump the configured interval (default 5 s) without pausing playback                |
 | `↑` / `↓`                   | Increase / decrease playback speed                     |
 | `T`                         | Open the large Tag play panel around the playhead    |
 | `M`                         | Mark Clip start, then press again to mark the end      |
@@ -124,7 +124,7 @@ Shortcuts are ignored while a text field or dropdown has focus. New, Open, Save 
 
 - Click **Tag play** or press **T** to open the large unified panel around the current moment. Select several coaching categories, player/team/keeper, result, phase, court origin and goal target in one place. **Save Clip** (Command/Control + Enter) commits exactly one scene; Cancel leaves the project unchanged.
 - Press **M** to mark a precise start and end. The same panel opens when the end is marked, or when editing a clip. **Clip timing & preview** adjusts boundaries; the small video previews the bounded clip.
-- Quick capture (`1`–`9` or the **Quick capture** menu) uses 8 s of context before the playhead and 3 s after it by default. Choose **Short**, **Play**, or **Possession** presets, or change the timing with the settings button beside Quick capture. **Navigation settings** there also changes the jump buttons and Shift+arrow interval (1–120 seconds). Settings are remembered on this device. Quick capture doesn't pause playback or disturb a pending manual start. It ignores held-key repeats and clamps clips to the video's boundaries.
+- Quick capture (`1`–`9` or the **Quick capture** menu) uses 8 s of context before the playhead and 3 s after it by default. Choose **Short**, **Play**, or **Possession** presets, or change the timing with the settings button beside Quick capture. **Navigation settings** there also changes the jump buttons and Cmd/Ctrl+arrow interval (1–120 seconds). Settings are remembered on this device. Quick capture doesn't pause playback or disturb a pending manual start. It ignores held-key repeats and clamps clips to the video's boundaries.
 - Click a Clip to jump to it. Double-click it or use the pencil button to edit.
 - Filter Clips by Source video, search names, notes, and Categories, and sort by Category, start time, or creation order.
 - **Select clips** shows checkboxes for batch export, deletion, or adding to a playlist.

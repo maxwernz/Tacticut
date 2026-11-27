@@ -837,11 +837,17 @@ it("uses capture presets and a remembered jump interval for keyboard navigation"
   fireEvent.click(screen.getByRole("button", { name: "Done" }));
   expect(localStorage.getItem("navigation-jump")).toBe("3");
   const video = document.querySelector("video")!;
+  const pause = vi.spyOn(video, "pause");
   video.currentTime = 5;
   fireEvent.keyDown(document.body, { key: "ArrowLeft", shiftKey: true });
+  expect(video.currentTime).toBe(5);
+  fireEvent.keyDown(document.body, { key: "ArrowLeft", metaKey: true });
   expect(video.currentTime).toBe(2);
   fireEvent.click(screen.getByTitle("Forward 3 seconds"));
   expect(video.currentTime).toBe(5);
+  fireEvent.keyDown(document.body, { key: "ArrowRight", ctrlKey: true });
+  expect(video.currentTime).toBe(8);
+  expect(pause).not.toHaveBeenCalled();
 });
 
 it("changes appearance without dirtying the project and remembers the choice", async () => {

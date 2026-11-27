@@ -28,7 +28,7 @@ export const tourSteps: Step[] = [
   {
     title: "Find the right moment",
     target: "transport",
-    text: "Space plays or pauses. Left and Right scrub at the selected speed; Shift + arrow makes larger jumps at that speed. The frame buttons always move exactly one frame. Up and Down change playback speed from quarter speed through 8×.",
+    text: "Space plays or pauses. Left and Right scrub at the selected speed; Cmd/Ctrl + arrow jumps by the set interval without pausing. The frame buttons always move exactly one frame. Up and Down change playback speed from quarter speed through 8×.",
     tip: "The settings button beside Tag changes the jump interval. Fullscreen keeps the focus on the footage.",
   },
   {

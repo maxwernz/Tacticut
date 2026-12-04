@@ -1,4 +1,8 @@
 export const de: Record<string, string> = {
+  AirPlay: "AirPlay",
+  "AirPlay could not be started.": "AirPlay konnte nicht gestartet werden.",
+  "AirPlay cannot play this video.":
+    "AirPlay kann dieses Video nicht abspielen.",
   " to mark a start,": "um den Anfang zu markieren,",
   "+1 frame": "+1 Einzelbild",
   ". Keep match videos, clips, handball tags and coaching playlists in one saved workspace.":

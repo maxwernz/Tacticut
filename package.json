@@ -1,6 +1,6 @@
 {
   "name": "tacticut",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Sports video analysis for coaches: tag, cut, annotate, and export match footage",
   "author": "Max Wernz",
@@ -9,7 +9,7 @@
     "icons": "node scripts/build-icons.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build && node scripts/build.mjs",
-    "start": "electron .",
+    "start": "npm run build && electron .",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "package": "npm run build && electron-builder",
@@ -59,6 +59,7 @@
       "!**/.cache/**/*"
     ],
     "asarUnpack": [
+      "dist-electron/airplay",
       "node_modules/@resvg/**/*",
       "node_modules/ffmpeg-static/**/*",
       "node_modules/@ffprobe-installer/**/*"
@@ -88,6 +89,9 @@
       ],
       "category": "public.app-category.sports",
       "minimumSystemVersion": "14.0",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Tacticut plays your video on AirPlay devices in your network."
+      },
       "identity": null
     },
     "dmg": {

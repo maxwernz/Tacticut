@@ -1,4 +1,5 @@
 import type { Analysis, Category, SourceVideo } from "./domain";
+import type { AirplayApi } from "./airplay";
 import type { UpdatesApi } from "./updates";
 export type ProjectEntry = {
   path: string;
@@ -84,6 +85,8 @@ export interface DesktopAPI {
   onCommand(fn: (command: string) => void): () => void;
   setDirty(dirty: boolean): void;
   close(): void;
+  /** Only on macOS. */
+  airplay?: AirplayApi;
   /** Absent in test doubles of the bridge. */
   updates?: UpdatesApi;
 }

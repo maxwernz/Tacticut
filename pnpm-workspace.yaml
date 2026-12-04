@@ -1,0 +1,6 @@
+allowBuilds:
+  '@ffprobe-installer/darwin-arm64': true
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  ffmpeg-static: true

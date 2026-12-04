@@ -39,6 +39,21 @@ const api: DesktopAPI = {
   onCommand: (fn) => subscribe("command", fn),
   setDirty: (dirty) => ipcRenderer.send("dirty", dirty),
   close: () => ipcRenderer.send("close-approved"),
+  ...(process.platform === "darwin" && {
+    airplay: {
+      pick: (rect) => ipcRenderer.invoke("airplay-pick", rect),
+      load: (url) => ipcRenderer.invoke("airplay-load", url),
+      sync: (state) => ipcRenderer.invoke("airplay-sync", state),
+      onEvent: (fn) => {
+        const listener = (_: unknown, event: string, value: boolean) =>
+          fn(event, value);
+        ipcRenderer.on("airplay", listener);
+        return () => {
+          ipcRenderer.removeListener("airplay", listener);
+        };
+      },
+    },
+  }),
   updates: {
     state: () => ipcRenderer.invoke(UPDATE_CHANNELS.state),
     install: () => ipcRenderer.invoke(UPDATE_CHANNELS.install),

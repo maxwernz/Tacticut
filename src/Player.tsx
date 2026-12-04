@@ -24,11 +24,13 @@ import {
   CircleArrowRight,
   ScanLine,
   Square,
+  Airplay,
 } from "lucide-react";
 import type { Category, Clip, SourceVideo } from "./domain";
 import { categoryShortcut, categoryLabel, timecode } from "./domain";
 import type { Media } from "./api";
 import { Select } from "./Select";
+import { useAirplay } from "./airplay";
 import { ProjectWelcome } from "./ProjectWelcome";
 import { AnnotationCanvas } from "./AnnotationCanvas";
 import {
@@ -242,13 +244,29 @@ export const Player = forwardRef<PlayerHandle, Props>(function Player(p, ref) {
     seekTarget.current = p.navigation.ms;
     if (video.current?.readyState) seek(p.navigation.ms);
   }, [p.navigation.revision]);
+  const airplay = useAirplay(
+    video,
+    media && !loading && !failure ? media.url : null,
+    { volume, muted },
+    () => {
+      if (proxy) {
+        p.onError("AirPlay cannot play this video.");
+        return;
+      }
+      // Continue where playback was once the compatible copy is ready.
+      if (video.current) seekTarget.current = video.current.currentTime * 1000;
+      setProxy(true);
+    },
+    p.onError,
+  );
   useEffect(() => {
     if (video.current) {
       video.current.playbackRate = rate;
       video.current.volume = volume;
-      video.current.muted = muted;
+      // With AirPlay the sound comes from the TV.
+      video.current.muted = muted || airplay.active;
     }
-  }, [rate, volume, muted, media]);
+  }, [rate, volume, muted, media, airplay.active]);
   useEffect(() => {
     let frame = 0;
     const v = video.current;
@@ -664,6 +682,17 @@ export const Player = forwardRef<PlayerHandle, Props>(function Player(p, ref) {
             value={volume}
             onChange={(e) => setVolume(Number(e.target.value))}
           />
+          {airplay.supported && (
+            <button
+              title={t("AirPlay")}
+              aria-pressed={airplay.active}
+              style={airplay.active ? { color: "var(--accent)" } : undefined}
+              disabled={!media || loading || !!failure}
+              onClick={(e) => airplay.pick(e.currentTarget)}
+            >
+              <Airplay size={16} />
+            </button>
+          )}
           <button
             title={t("Fullscreen video")}
             disabled={!media}

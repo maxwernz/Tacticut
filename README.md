@@ -33,6 +33,7 @@ Tacticut (formerly *Video Analyse TS*) is a TypeScript desktop rewrite of the Py
 - **Handball analysis.** Record player/keeper and tactical tags, inspect shot sectors and goal targets, combine filters, and turn matching clips into review playlists or exports.
 - **Freeze-frame coaching.** Pause on key moments, draw arrows and circles, and include those holds in playback and exports.
 - **Fast native export.** FFmpeg renders 720p/1080p combined exports with title, Category, and notes cards. It shows progress and can be cancelled.
+- **AirPlay (macOS).** Click the AirPlay button, pick a device from the system list and watch the video there while the controls stay on your Mac. Drawings on freeze-frames are shown on the Mac only.
 - **Safe by design.** Saves use atomic replacement, a crash-recovery snapshot protects unsaved edits, the renderer is sandboxed, and IPC goes through a narrow preload bridge.
 - **Backward compatible.** Projects are saved as `.tcut` files. Tacticut still opens and saves older `.analysis` files (same JSON format as the Python app; rename a `.tcut` file to `.analysis` to open it there) and imports legacy pickle files safely.
 - **Opens from Finder and Explorer.** Double-click a `.tcut` (or older `.analysis`) file to open it. Tacticut asks about unsaved changes first.
@@ -76,16 +77,21 @@ npm ci        # installs dependencies, including native FFmpeg/ffprobe binaries
 npm run dev   # launches the app with hot reload
 ```
 
+With pnpm, run `pnpm install` followed by `pnpm dev` for hot reload, or
+`pnpm start` to build the latest code and launch the app. The committed pnpm
+settings enable the install scripts needed for Electron and the native tools.
+If dependencies were installed with those scripts blocked, run `pnpm rebuild`
+once before starting.
+
 A saved **Analysis is a project**: one `.tcut` file stores your source-video references, clips, categories, handball tags, freeze-frame drawings, playlists and saved views. It can contain several recordings. Video files remain outside the project; move them together or relink them in Videos. Use New/Open/Save to manage separate projects. The Projects button lists recent files and builds cross-match collections.
 
 The empty workspace offers **Add Source video**, **Open project** and **Start welcome tour**. The tour highlights the real controls, supports Back/Next and direct chapter selection, and can be skipped with Escape. It pauses playback, blocks editing shortcuts while open, and returns to your previous tab without changing Analysis data. It is available again from the **?** toolbar button or **Help → Welcome tour**.
 
 Choose **Light**, **Dark** or **System** with the appearance icon in the toolbar or **View → Appearance**. This is a device preference; it does not change saved projects or video/export colors.
 
-Production build:
+Build and launch the latest code:
 
 ```sh
-npm run build
 npm start
 ```
 

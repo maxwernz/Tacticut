@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.maxwernz.tacticut.airplay</string>
+<key>CFBundleName</key><string>Tacticut</string>
+<key>LSUIElement</key><true/>
+<key>CFBundleAllowMixedLocalizations</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>Tacticut plays your video on AirPlay devices in your network.</string>
+</dict></plist>

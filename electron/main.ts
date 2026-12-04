@@ -33,6 +33,7 @@ import { renderPlayerExports } from "./playerExports";
 import { saveReport } from "./reports";
 import { ProjectLibraryStore } from "./library";
 import type { Loaded } from "../src/api";
+import { installAirplay } from "./airplay";
 import { startUpdater } from "./updates/updater";
 
 protocol.registerSchemesAsPrivileged([
@@ -222,6 +223,9 @@ function registerIPC() {
         throw new Error("Untrusted request");
       return fn(...args);
     });
+  installAirplay(win, handle, (url) =>
+    mediaPaths.get(new URL(url).pathname.slice(1)),
+  );
   handle("set-language", async (raw) => {
     const next = z.enum(["en", "de"]).parse(raw);
     await atomicWrite(languagePath(), JSON.stringify({ language: next }));

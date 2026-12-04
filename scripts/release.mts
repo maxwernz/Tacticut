@@ -73,7 +73,7 @@ if (!dryRun) {
 
 run("npm", ["test"]);
 run("npm", ["run", "build"]);
-run("npx", ["electron-builder", "--mac", "--arm64", "--publish", "never"]);
+run("node", ["scripts/package.mjs", "--mac", "--arm64", "--publish", "never"]);
 
 const dist = join(root, "release");
 const mine = (file: string) => file.startsWith(`${name}-${version}-`);
